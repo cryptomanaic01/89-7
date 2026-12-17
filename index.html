@@ -1,0 +1,756 @@
+  <title>Top AI Studio — Flagship AI Workspace</title>
+    <!-- Tailwind CSS voor moderne, responsieve styling -->
+<!-- ... existing code ... -->
+    <!-- KaTeX voor wiskundige formules ($...$ en $$...$$) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Mermaid.js voor interactieve diagrammen en flowcharts -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+    <script>
+<!-- ... existing code ... -->
+    <style>
+        /* Thema CSS-variabelen */
+        :root, html[data-theme="dark"] {
+            --bg-app: #09090b;
+            --bg-panel: rgba(24, 24, 27, 0.92);
+            --bg-input: rgba(39, 39, 42, 0.92);
+            --bg-ai-bubble: rgba(24, 24, 27, 0.92);
+            --border-main: rgba(63, 63, 70, 0.75);
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --accent: #6366f1;
+        }
+        html[data-theme="midnight"] {
+            --bg-app: #030712;
+            --bg-panel: rgba(10, 18, 38, 0.94);
+            --bg-input: rgba(15, 23, 42, 0.94);
+            --bg-ai-bubble: rgba(12, 22, 46, 0.94);
+            --border-main: rgba(30, 58, 138, 0.65);
+            --text-main: #eff6ff;
+            --text-muted: #93c5fd;
+            --accent: #3b82f6;
+        }
+        html[data-theme="light"] {
+            --bg-app: #f4f4f5;
+            --bg-panel: rgba(255, 255, 255, 0.96);
+            --bg-input: #ffffff;
+            --bg-ai-bubble: #ffffff;
+            --border-main: rgba(212, 212, 216, 0.95);
+            --text-main: #09090b;
+            --text-muted: #52525b;
+            --accent: #4f46e5;
+        }
+
+        body {
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .theme-panel { background-color: var(--bg-panel); border-color: var(--border-main); }
+        .theme-input { background-color: var(--bg-input); border-color: var(--border-main); color: var(--text-main); }
+        .theme-ai-bubble { background-color: var(--bg-ai-bubble); border-color: var(--border-main); color: var(--text-main); }
+        .theme-muted { color: var(--text-muted); }
+
+        /* Strakke custom scrollbar */
+<!-- ... existing code ... -->
+        .prose-ai { word-break: break-word; }
+        .prose-ai h1, .prose-ai h2, .prose-ai h3, .prose-ai h4 { font-weight: 700; margin-top: 1rem; margin-bottom: 0.4rem; }
+        .prose-ai h1 { font-size: 1.35rem; }
+        .prose-ai h2 { font-size: 1.2rem; }
+        .prose-ai h3 { font-size: 1.05rem; }
+        .prose-ai ul { list-style-type: disc; padding-left: 1.4rem; margin: 0.5rem 0; }
+        .prose-ai ol { list-style-type: decimal; padding-left: 1.4rem; margin: 0.5rem 0; }
+        .prose-ai li { margin-bottom: 0.25rem; }
+        .prose-ai p { margin-bottom: 0.6rem; }
+        .prose-ai p:last-child { margin-bottom: 0; }
+        .prose-ai blockquote { border-left: 3px solid var(--accent); padding-left: 0.85rem; color: var(--text-muted); margin: 0.6rem 0; font-style: italic; }
+        .prose-ai table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.875rem; overflow-x: auto; display: block; }
+        .prose-ai th, .prose-ai td { border: 1px solid var(--border-main); padding: 0.5rem 0.75rem; text-align: left; }
+        .prose-ai th { background: rgba(99, 102, 241, 0.14); font-weight: 600; }
+        .prose-ai a { color: #6366f1; text-decoration: underline; }
+        .prose-ai hr { border-color: var(--border-main); margin: 1rem 0; }
+        .prose-ai code:not(pre code) {
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.28);
+            color: #6366f1;
+            padding: 0.12rem 0.4rem;
+            border-radius: 0.375rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+        }
+        .prose-ai pre { margin: 0; }
+        .hljs { background: transparent !important; padding: 0 !important; }
+        .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.4rem 0; }
+    </style>
+</head>
+<body class="h-screen w-full flex overflow-hidden font-sans antialiased">
+
+    <!-- Mobiele overlay voor zijbalken -->
+<!-- ... existing code ... -->
+    <!-- Linker Zijbalk: Gesprekken, Zoeken & Exporteren -->
+    <aside id="historySidebar" class="theme-panel fixed lg:static inset-y-0 left-0 z-40 w-72 backdrop-blur-xl border-r flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0">
+        <div class="p-3.5 border-b border-zinc-800/40 flex items-center justify-between gap-2">
+<!-- ... existing code ... -->
+        <!-- Export/Import knoppen & teller -->
+        <div class="p-3 border-t border-zinc-800/40 space-y-2">
+            <div class="grid grid-cols-3 gap-1.5">
+                <button id="exportMdBtn" type="button" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg bg-zinc-800/60 hover:bg-zinc-700/80 border border-zinc-700/60 text-[11px] font-medium text-zinc-200 transition" title="Exporteer als Markdown">.md</button>
+                <button id="exportTxtBtn" type="button" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg bg-zinc-800/60 hover:bg-zinc-700/80 border border-zinc-700/60 text-[11px] font-medium text-zinc-200 transition" title="Exporteer als tekst">.txt</button>
+                <button id="exportJsonBtn" type="button" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg bg-zinc-800/60 hover:bg-zinc-700/80 border border-zinc-700/60 text-[11px] font-medium text-zinc-200 transition" title="Exporteer als JSON">.json</button>
+            </div>
+            <button id="importJsonBtn" type="button" class="w-full py-1.5 px-2.5 rounded-lg bg-indigo-600/15 hover:bg-indigo-600/25 border border-indigo-500/40 text-[11px] font-medium text-indigo-300 transition flex items-center justify-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4"/></svg>
+                Importeer gesprek (.json)
+            </button>
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden">
+
+            <div class="text-[11px] theme-muted flex items-center justify-between px-1 pt-1">
+                <span>Top AI Studio</span>
+                <span id="chatCountBadge" class="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400 font-medium">1 chat</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Hoofdgedeelte: Chat + Optionele Live Preview Split-Screen -->
+<!-- ... existing code ... -->
+            <!-- Header -->
+            <header class="theme-panel backdrop-blur-md border-b px-3 sm:px-5 py-3 flex items-center justify-between shrink-0 z-20 gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+<!-- ... existing code ... -->
+                    <div class="min-w-0">
+                        <h1 id="activeChatTitle" class="font-semibold text-sm sm:text-base leading-tight truncate">Nieuwe chat</h1>
+                        <p class="text-[11px] text-emerald-500 flex items-center gap-1.5 flex-wrap">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+                            <span id="activeModeLabel">Algemeen</span>
+                            <span class="theme-muted">•</span>
+                            <span id="tokenCounterBadge" class="theme-muted font-mono">0 woorden / ~0 tokens</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <!-- Thema-schakelaar -->
+                    <div class="hidden sm:flex items-center rounded-xl border border-zinc-700/60 bg-zinc-800/40 p-0.5" title="Thema kiezen">
+                        <button type="button" data-theme-set="dark" class="theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition">Donker</button>
+                        <button type="button" data-theme-set="midnight" class="theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition">Midnight</button>
+                        <button type="button" data-theme-set="light" class="theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition">Licht</button>
+                    </div>
+
+                    <button id="toggleSettingsBtn" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-zinc-800/80 hover:bg-zinc-700 text-zinc-100 border border-zinc-700/80 transition active:scale-95" title="Instellingen & API-sleutel">
+<!-- ... existing code ... -->
+            <!-- Invoergebied -->
+            <footer class="theme-panel backdrop-blur-md border-t px-3 sm:px-6 py-3 sm:py-4 shrink-0">
+                <div class="max-w-4xl mx-auto">
+                    <!-- Snelle AI Modes Toolbar: Denkmodus & Prompt-bibliotheek -->
+                    <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <button id="thinkingToggleBtn" type="button" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-zinc-700/80 bg-zinc-800/60 text-zinc-300 hover:border-indigo-500 transition">
+                                <span>🧠</span>
+                                <span>Denkmodus</span>
+                            </button>
+                            <button id="openPromptLibBtn" type="button" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-zinc-700/80 bg-zinc-800/60 text-zinc-300 hover:border-violet-500 transition">
+                                <span>📚</span>
+                                <span>Prompt-bibliotheek</span>
+                            </button>
+                        </div>
+                        <span class="text-[10px] theme-muted hidden sm:inline">Tip: Plak afbeeldingen direct met Ctrl+V</span>
+                    </div>
+
+                    <!-- Bijlagen Preview Balk -->
+                    <div id="attachmentsPreview" class="hidden mb-2.5 flex flex-wrap gap-2 max-h-36 overflow-y-auto p-1"></div>
+
+                    <form id="chatForm" class="theme-input flex items-end gap-1.5 sm:gap-2 border focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/25 rounded-2xl p-1.5 sm:p-2 transition shadow-lg">
+<!-- ... existing code ... -->
+                    <p class="text-[11px] text-center theme-muted mt-2">
+                        Marked + Highlight.js + KaTeX + Mermaid.js • Live Code Canvas • <kbd class="px-1.5 py-0.5 rounded bg-zinc-800/80 border border-zinc-700 text-zinc-300">Enter</kbd> verzenden • <kbd class="px-1.5 py-0.5 rounded bg-zinc-800/80 border border-zinc-700 text-zinc-300">Shift+Enter</kbd> nieuwe regel
+                    </p>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Split-Screen Live Code Canvas Preview -->
+        <section id="previewPane" class="hidden fixed lg:static inset-0 lg:inset-auto z-30 lg:w-[46%] lg:max-w-2xl theme-panel border-l flex flex-col shrink-0 shadow-2xl">
+            <div class="px-4 py-3 border-b border-zinc-800/60 flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <h2 class="text-sm font-semibold">Live Code Canvas</h2>
+                </div>
+                <div class="flex items-center gap-1">
+                    <!-- Viewport schakelaar -->
+                    <div class="flex items-center rounded-lg bg-zinc-800/70 border border-zinc-700/70 p-0.5 mr-1">
+                        <button type="button" data-vp="100%" class="vp-btn px-2 py-1 rounded text-[11px] font-medium bg-indigo-600 text-white" title="Desktop breedte">Desktop</button>
+                        <button type="button" data-vp="768px" class="vp-btn px-2 py-1 rounded text-[11px] font-medium text-zinc-300 hover:text-white" title="Tablet breedte">Tablet</button>
+                        <button type="button" data-vp="390px" class="vp-btn px-2 py-1 rounded text-[11px] font-medium text-zinc-300 hover:text-white" title="Mobiel breedte">Mobiel</button>
+                    </div>
+                    <button id="downloadPreviewBtn" type="button" class="px-2 py-1.5 rounded-lg text-xs font-medium bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-400 border border-emerald-500/40 transition" title="Download als .html">Download .html</button>
+                    <button id="refreshPreviewBtn" type="button" class="px-2 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition" title="Herladen">↻</button>
+                    <button id="closePreviewBtn" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition" title="Sluit preview">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 bg-zinc-900/50 flex justify-center overflow-auto">
+                <iframe id="previewIframe" sandbox="allow-scripts allow-modals allow-forms allow-popups" class="h-full bg-white border-0 transition-all duration-300 shadow-xl" style="width: 100%;"></iframe>
+            </div>
+        </section>
+    </div>
+
+    <!-- Rechter Drawer: Instellingen -->
+    <aside id="settingsDrawer" class="theme-panel fixed inset-y-0 right-0 z-40 w-80 max-w-full backdrop-blur-xl border-l flex flex-col transform translate-x-full transition-transform duration-200 ease-in-out shadow-2xl">
+        <div class="p-4 border-b border-zinc-800/50 flex items-center justify-between">
+            <h2 class="font-semibold flex items-center gap-2">
+                <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/>
+                </svg>
+                Studio Instellingen
+            </h2>
+<!-- ... existing code ... -->
+            <!-- Persoonlijkheid / Modus -->
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Persoonlijkheid / Modus</label>
+                <div class="grid grid-cols-2 gap-2" id="personaButtons">
+                    <button type="button" data-persona="algemeen" class="persona-btn px-3 py-2 rounded-xl text-xs font-medium border transition text-left">🤖 Algemeen</button>
+                    <button type="button" data-persona="programmeur" class="persona-btn px-3 py-2 rounded-xl text-xs font-medium border transition text-left">💻 Programmeur</button>
+                    <button type="button" data-persona="analist" class="persona-btn px-3 py-2 rounded-xl text-xs font-medium border transition text-left">📊 Analist</button>
+                    <button type="button" data-persona="docent" class="persona-btn px-3 py-2 rounded-xl text-xs font-medium border transition text-left">🎓 Docent</button>
+                    <button type="button" data-persona="schrijver" class="persona-btn col-span-2 px-3 py-2 rounded-xl text-xs font-medium border transition text-left">✍️ Creatieve Schrijver</button>
+                </div>
+            </div>
+
+            <!-- Systeemprompt -->
+<!-- ... existing code ... -->
+            <!-- Temperatuur Slider -->
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <label for="temperatureSlider" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Creativiteit (Temperatuur)</label>
+                    <span id="temperatureValue" class="text-xs font-mono font-semibold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">0.7</span>
+                </div>
+                <input id="temperatureSlider" type="range" min="0" max="2" step="0.1" value="0.7" class="w-full accent-indigo-500 cursor-pointer">
+                <div class="flex justify-between text-[10px] text-zinc-500 mt-1">
+                    <span>Nauwkeurig (0.0)</span>
+                    <span>Gebalanceerd (1.0)</span>
+                    <span>Creatief (2.0)</span>
+                </div>
+            </div>
+
+            <!-- Voorleessnelheid (TTS) -->
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <label for="ttsRateSlider" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Voorleessnelheid (TTS)</label>
+                    <span id="ttsRateValue" class="text-xs font-mono font-semibold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">1.0x</span>
+                </div>
+                <input id="ttsRateSlider" type="range" min="0.6" max="1.8" step="0.1" value="1.0" class="w-full accent-indigo-500 cursor-pointer">
+            </div>
+        </div>
+    </aside>
+
+    <!-- Prompt-bibliotheek Modal -->
+    <div id="promptLibModal" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="theme-panel border rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold flex items-center gap-2">📚 Snelle Prompt-bibliotheek</h2>
+                <button id="closePromptLibBtn" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:bg-zinc-800 hover:text-white transition">✕</button>
+            </div>
+            <div id="promptLibGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto pr-1"></div>
+        </div>
+    </div>
+
+    <!-- Afbeelding Lightbox Modal -->
+    <div id="lightboxModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <button id="closeLightboxBtn" type="button" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-zinc-800/90 text-white hover:bg-zinc-700 flex items-center justify-center text-xl">✕</button>
+        <img id="lightboxImg" src="" alt="Vergrote afbeelding" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl border border-zinc-700">
+    </div>
+
+    <!-- Bevestigingsmodal voor wissen -->
+<!-- ... existing code ... -->
+        // --- Configuratie & Presets ---
+        const DEFAULT_API_KEY = ""; // Automatisch ingevuld door de omgeving
+        const STORAGE_KEY = 'top_ai_studio_conversations_v2';
+        const SETTINGS_KEY = 'top_ai_studio_settings_v2';
+
+        const PERSONAS = {
+            algemeen: {
+                label: 'Algemeen',
+                prompt: 'Je bent Top AI Studio, een vriendelijke, slimme Nederlandse AI-assistent. Antwoord duidelijk in natuurlijk Nederlands. Gebruik Markdown, KaTeX ($...$ / $$...$$) voor wiskunde en ```mermaid codeblokken voor diagrammen waar dat nuttig is.'
+            },
+            programmeur: {
+                label: 'Programmeur',
+                prompt: 'Je bent een senior software engineer. Geef schone, direct uitvoerbare code (bij webapps bij voorkeur in één compleet HTML-bestand zodat de gebruiker het direct in Live Preview kan draaien) en leg je keuzes helder uit in het Nederlands.'
+            },
+            analist: {
+                label: 'Analist',
+                prompt: 'Je bent een scherpe data- en businessanalist. Analyseer geüploade documenten, PDF’s, CSV’s en afbeeldingen systematisch en presenteer conclusies overzichtelijk met tabellen en kernpunten in het Nederlands.'
+            },
+            docent: {
+                label: 'Docent',
+                prompt: 'Je bent een geduldige, duidelijke docent. Leg complexe onderwerpen stap voor stap uit met analogieën, concrete voorbeelden en korte samenvattingen in het Nederlands.'
+            },
+            schrijver: {
+                label: 'Creatieve Schrijver',
+                prompt: 'Je bent een ervaren Nederlandse copywriter en creatief schrijver. Schrijf vloeiend, beeldend, overtuigend en foutloos Nederlands, afgestemd op de gewenste toon.'
+            }
+        };
+
+        const PROMPT_TEMPLATES = [
+            { icon: '🛠️', title: 'Code Review', desc: 'Controleer code op bugs, prestaties en veiligheid.', text: 'Voer een grondige code review uit op de volgende code. Benoem mogelijke bugs, prestatieverbeteringen en geef een verbeterde versie:\n\n' },
+            { icon: '📝', title: 'Samenvatten', desc: 'Maak een heldere samenvatting met kernpunten.', text: 'Vat de volgende tekst of het bijgevoegde document samen in 5 duidelijke kernpunten en een korte conclusie:\n\n' },
+            { icon: '📐', title: 'Wiskunde uitleg', desc: 'Stap-voor-stap uitwerking met KaTeX-formules.', text: 'Los het volgende wiskundeprobleem stap voor stap op en gebruik duidelijke LaTeX/KaTeX-formules:\n\n' },
+            { icon: '🔀', title: 'Flowchart maken', desc: 'Genereer een visueel Mermaid.js diagram.', text: 'Maak een overzichtelijk ```mermaid flowchart diagram voor het volgende proces:\n\n' },
+            { icon: '💡', title: 'Brainstorm', desc: 'Bedenk 10 originele en haalbare ideeën.', text: 'Brainstorm 10 creatieve, haalbare ideeën voor het volgende onderwerp, inclusief voor- en nadelen per idee:\n\n' },
+            { icon: '🌍', title: 'Vertaal & Verbeter', desc: 'Vertaal naar vloeiend Nederlands of Engels.', text: 'Verbeter de stijl en grammatica van de volgende tekst en maak deze professioneel en natuurlijk:\n\n' }
+        ];
+
+        // --- App State ---
+        let conversations = [];
+        let activeChatId = null;
+        let pendingAttachments = [];
+        let isWaiting = false;
+        let abortController = null;
+        let streamTimer = null;
+        let currentPreviewCode = '';
+        let activeSpeakingBtn = null;
+        let searchQuery = '';
+
+        let settings = {
+            persona: 'algemeen',
+            systemPrompt: PERSONAS.algemeen.prompt,
+            model: 'gemini-3-flash-preview',
+            temperature: 0.7,
+            ttsRate: 1.0,
+            thinkingMode: false,
+            theme: 'dark',
+            apiKey: ''
+        };
+
+        // --- DOM Elementen ---
+<!-- ... existing code ... -->
+        const activeChatTitle = document.getElementById('activeChatTitle');
+        const activeModeLabel = document.getElementById('activeModeLabel');
+        const tokenCounterBadge = document.getElementById('tokenCounterBadge');
+        const apiKeyInput = document.getElementById('apiKeyInput');
+        const systemPromptInput = document.getElementById('systemPromptInput');
+        const modelSelect = document.getElementById('modelSelect');
+        const temperatureSlider = document.getElementById('temperatureSlider');
+        const temperatureValue = document.getElementById('temperatureValue');
+        const ttsRateSlider = document.getElementById('ttsRateSlider');
+        const ttsRateValue = document.getElementById('ttsRateValue');
+        const thinkingToggleBtn = document.getElementById('thinkingToggleBtn');
+        const promptLibModal = document.getElementById('promptLibModal');
+        const promptLibGrid = document.getElementById('promptLibGrid');
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const clearModal = document.getElementById('clearModal');
+        const toast = document.getElementById('toast');
+        const previewPane = document.getElementById('previewPane');
+        const previewIframe = document.getElementById('previewIframe');
+
+        // Configureer Marked.js & Mermaid.js
+        if (window.marked) {
+            marked.setOptions({ breaks: true, gfm: true });
+        }
+        if (window.mermaid) {
+            mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose' });
+        }
+
+        // --- Thema & Denkmodus helpers ---
+        function applyTheme(themeName) {
+            settings.theme = themeName;
+            document.documentElement.setAttribute('data-theme', themeName);
+            document.documentElement.classList.toggle('dark', themeName !== 'light');
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                const active = btn.dataset.themeSet === themeName;
+                btn.className = `theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition ${
+                    active ? 'bg-indigo-600 text-white shadow' : 'text-zinc-400 hover:text-zinc-100'
+                }`;
+            });
+            if (window.mermaid) {
+                mermaid.initialize({ startOnLoad: false, theme: themeName === 'light' ? 'default' : 'dark', securityLevel: 'loose' });
+            }
+        }
+
+        function updateThinkingButton() {
+            thinkingToggleBtn.className = `flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition ${
+                settings.thinkingMode
+                    ? 'border-indigo-500 bg-indigo-600/25 text-indigo-300 shadow-sm shadow-indigo-500/20'
+                    : 'border-zinc-700/80 bg-zinc-800/60 text-zinc-300 hover:border-indigo-500'
+            }`;
+        }
+
+        function updateTokenCounter() {
+            const chat = getActiveChat();
+            if (!chat) return;
+            const totalText = chat.messages.map(m => m.text || '').join(' ');
+            const words = totalText.trim() ? totalText.trim().split(/\s+/).length : 0;
+            const estTokens = Math.ceil(words * 1.35);
+            tokenCounterBadge.textContent = `${words} woorden / ~${estTokens} tokens`;
+        }
+
+        // --- Hulpfuncties ---
+<!-- ... existing code ... -->
+        document.getElementById('refreshPreviewBtn').onclick = () => {
+            if (currentPreviewCode) previewIframe.srcdoc = currentPreviewCode;
+        };
+        document.getElementById('downloadPreviewBtn').onclick = () => {
+            if (!currentPreviewCode) return;
+            downloadFile('preview.html', currentPreviewCode, 'text/html');
+        };
+        document.querySelectorAll('.vp-btn').forEach(btn => {
+            btn.onclick = () => {
+                previewIframe.style.width = btn.dataset.vp;
+                document.querySelectorAll('.vp-btn').forEach(b => {
+                    b.className = 'vp-btn px-2 py-1 rounded text-[11px] font-medium text-zinc-300 hover:text-white';
+                });
+                btn.className = 'vp-btn px-2 py-1 rounded text-[11px] font-medium bg-indigo-600 text-white';
+            };
+        });
+        document.getElementById('closePreviewBtn').onclick = () => {
+            previewPane.classList.add('hidden');
+            previewIframe.srcdoc = '';
+        };
+
+        // --- Rijke Markdown + Highlight.js + KaTeX + Mermaid.js Renderer ---
+        function renderRichMarkdown(containerEl, rawText) {
+            let textToParse = String(rawText || '');
+
+            // Inklapbaar <think>...</think> blok extraheren voor Denkmodus
+            const thinkMatch = textToParse.match(/<think>([\s\S]*?)<\/think>/i);
+            let thinkBlockHtml = '';
+            if (thinkMatch) {
+                const reasoning = thinkMatch[1].trim();
+                textToParse = textToParse.replace(thinkMatch[0], '').trim();
+                thinkBlockHtml = `
+                    <details class="mb-3 rounded-xl border border-indigo-500/35 bg-indigo-950/20 overflow-hidden">
+                        <summary class="cursor-pointer px-3.5 py-2 text-xs font-semibold text-indigo-300 select-none flex items-center gap-2 hover:bg-indigo-500/10">
+                            <span>🧠 Denkproces</span>
+                            <span class="text-[10px] opacity-70">(klik om in/uit te klappen)</span>
+                        </summary>
+                        <div class="px-3.5 py-2.5 text-xs theme-muted border-t border-indigo-500/20 whitespace-pre-wrap leading-relaxed">${escapeHtml(reasoning)}</div>
+                    </details>
+                `;
+            }
+
+            const html = window.marked ? marked.parse(textToParse) : escapeHtml(textToParse).replace(/\n/g, '<br>');
+            containerEl.innerHTML = thinkBlockHtml + html;
+
+            // Mermaid diagrammen & Syntax highlighting + header
+            containerEl.querySelectorAll('pre').forEach((pre, idx) => {
+                if (pre.parentElement.classList.contains('code-wrapper')) return;
+                const codeEl = pre.querySelector('code');
+                const rawCode = codeEl ? codeEl.textContent : pre.textContent;
+                const langMatch = codeEl ? codeEl.className.match(/language-([\w+-]+)/) : null;
+                const lang = langMatch ? langMatch[1].toLowerCase() : 'code';
+
+                // Speciale Mermaid.js diagram rendering
+                if (lang === 'mermaid' && window.mermaid) {
+                    const mWrap = document.createElement('div');
+                    mWrap.className = 'code-wrapper my-3 rounded-xl overflow-hidden border border-indigo-500/40 bg-zinc-950/80 shadow-md';
+                    const mHeader = document.createElement('div');
+                    mHeader.className = 'flex items-center justify-between px-3 py-1.5 bg-zinc-900/90 border-b border-zinc-800 text-xs';
+                    mHeader.innerHTML = '<span class="font-mono uppercase tracking-wider text-[11px] text-indigo-300 font-medium">Mermaid Diagram</span>';
+                    const toggleSrcBtn = document.createElement('button');
+                    toggleSrcBtn.type = 'button';
+                    toggleSrcBtn.className = 'text-zinc-400 hover:text-white px-2 py-0.5 rounded hover:bg-zinc-800 transition';
+                    toggleSrcBtn.textContent = 'Broncode';
+                    mHeader.appendChild(toggleSrcBtn);
+
+                    const diagramDiv = document.createElement('div');
+                    diagramDiv.className = 'p-4 overflow-x-auto flex justify-center';
+                    const mId = 'mermaid_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 5);
+                    mermaid.render(mId, rawCode).then(({ svg }) => {
+                        diagramDiv.innerHTML = svg;
+                    }).catch(() => {
+                        diagramDiv.innerHTML = `<pre class="text-xs text-rose-400">${escapeHtml(rawCode)}</pre>`;
+                    });
+
+                    const srcPre = document.createElement('pre');
+                    srcPre.className = 'hidden p-3 text-xs font-mono text-zinc-300 bg-zinc-950 border-t border-zinc-800 overflow-x-auto';
+                    srcPre.textContent = rawCode;
+                    toggleSrcBtn.onclick = () => srcPre.classList.toggle('hidden');
+
+                    mWrap.appendChild(mHeader);
+                    mWrap.appendChild(diagramDiv);
+                    mWrap.appendChild(srcPre);
+                    pre.replaceWith(mWrap);
+                    return;
+                }
+
+                if (codeEl && window.hljs) {
+<!-- ... existing code ... -->
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'nl-NL';
+            utterance.rate = Number(settings.ttsRate) || 1.0;
+            utterance.onend = () => stopSpeaking();
+<!-- ... existing code ... -->
+            apiKeyInput.value = settings.apiKey || '';
+            systemPromptInput.value = settings.systemPrompt;
+            modelSelect.value = settings.model;
+            temperatureSlider.value = settings.temperature;
+            temperatureValue.textContent = Number(settings.temperature).toFixed(1);
+            ttsRateSlider.value = settings.ttsRate || 1.0;
+            ttsRateValue.textContent = Number(settings.ttsRate || 1.0).toFixed(1) + 'x';
+            applyTheme(settings.theme || 'dark');
+            updateThinkingButton();
+            saveSettings();
+        }
+<!-- ... existing code ... -->
+            const filtered = q
+                ? conversations.filter(c =>
+                    c.title.toLowerCase().includes(q) ||
+                    c.messages.some(m => (m.text || '').toLowerCase().includes(q))
+                )
+                : conversations;
+
+            // Vastgepinde gesprekken eerst
+            const sorted = [...filtered].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+            chatCountBadge.textContent = `${conversations.length} ${conversations.length === 1 ? 'chat' : 'chats'}`;
+
+            if (sorted.length === 0) {
+                chatListContainer.innerHTML = '<p class="text-xs text-zinc-500 text-center py-6">Geen gesprekken gevonden.</p>';
+                return;
+            }
+
+            sorted.forEach(chat => {
+                const isActive = chat.id === activeChatId;
+                const row = document.createElement('div');
+                row.className = `group flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-xl cursor-pointer transition border ${
+                    isActive
+                        ? 'bg-indigo-600/15 border-indigo-500/50 text-indigo-100'
+                        : 'bg-transparent border-transparent theme-muted hover:bg-zinc-800/40'
+                }`;
+
+                const titleBtn = document.createElement('span');
+                titleBtn.className = 'text-xs sm:text-sm font-medium truncate flex-1 flex items-center gap-1.5';
+                titleBtn.innerHTML = `${chat.pinned ? '<span title="Vastgepind">📌</span>' : ''}<span class="truncate">${escapeHtml(chat.title)}</span>`;
+                titleBtn.onclick = () => {
+                    activeChatId = chat.id;
+                    renderChatList();
+                    renderActiveChat();
+                    closeMobilePanels();
+                };
+
+                const actions = document.createElement('div');
+                actions.className = 'flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition shrink-0';
+
+                const pinBtn = document.createElement('button');
+                pinBtn.className = 'p-1 rounded hover:bg-zinc-700/70 transition text-xs';
+                pinBtn.title = chat.pinned ? 'Losmaken' : 'Vastpinnen';
+                pinBtn.textContent = chat.pinned ? '📍' : '📌';
+                pinBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    chat.pinned = !chat.pinned;
+                    saveState();
+                    renderChatList();
+                };
+
+                const renameBtn = document.createElement('button');
+                renameBtn.className = 'p-1 rounded hover:bg-zinc-700/70 transition text-xs';
+                renameBtn.title = 'Hernoemen';
+                renameBtn.textContent = '✏️';
+                renameBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.value = chat.title;
+                    input.className = 'w-full bg-zinc-950 border border-indigo-500 rounded px-1.5 py-0.5 text-xs text-white focus:outline-none';
+                    titleBtn.replaceWith(input);
+                    input.focus();
+                    const finish = () => {
+                        const val = input.value.trim();
+                        if (val) chat.title = val;
+                        saveState();
+                        renderChatList();
+                        if (chat.id === activeChatId) activeChatTitle.textContent = chat.title;
+                    };
+                    input.onblur = finish;
+                    input.onkeydown = (ev) => { if (ev.key === 'Enter') finish(); if (ev.key === 'Escape') renderChatList(); };
+                };
+
+                const delBtn = document.createElement('button');
+                delBtn.className = 'p-1 rounded hover:bg-rose-900/60 hover:text-rose-300 transition';
+                delBtn.title = 'Verwijder chat';
+                delBtn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>';
+                delBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    conversations = conversations.filter(c => c.id !== chat.id);
+                    if (conversations.length === 0) createNewConversation(false);
+                    else if (activeChatId === chat.id) activeChatId = conversations[0].id;
+                    saveState();
+                    renderChatList();
+                    renderActiveChat();
+                };
+
+                actions.appendChild(pinBtn);
+                actions.appendChild(renameBtn);
+                actions.appendChild(delBtn);
+
+                row.appendChild(titleBtn);
+                row.appendChild(actions);
+                chatListContainer.appendChild(row);
+            });
+        }
+
+        function renderActiveChat() {
+            const chat = getActiveChat();
+            if (!chat) return;
+            activeChatTitle.textContent = chat.title;
+            updateTokenCounter();
+            messagesList.innerHTML = '';
+
+            if (chat.messages.length === 0) {
+                const welcome = 'Welkom bij **Top AI Studio**! ✨\n\n- **Denkmodus (🧠)**: laat de AI eerst zijn redenering uitschrijven in een inklapbaar blok.\n- **Mermaid Diagrammen**: vraag om een flowchart of architectuurdiagram.\n- **Live Code Canvas**: draai HTML/CSS/JS/SVG split-screen op **Desktop, Tablet of Mobiel**.\n- **Ctrl+V Afbeeldingen & Bestanden**: plak of sleep elk bestand zonder limiet.';
+                const el = createMessageElement('model', welcome, -1, [], false, false);
+                messagesList.appendChild(el);
+                return;
+            }
+<!-- ... existing code ... -->
+                    if (att.isImage && att.previewUrl) {
+                        const img = document.createElement('img');
+                        img.src = att.previewUrl;
+                        img.alt = att.name;
+                        img.title = 'Klik om te vergroten';
+                        img.className = 'w-28 h-28 object-cover rounded-xl border border-zinc-700 shadow-md cursor-zoom-in hover:opacity-90 transition';
+                        img.onclick = () => {
+                            lightboxImg.src = att.previewUrl;
+                            lightboxModal.classList.remove('hidden');
+                        };
+                        attGrid.appendChild(img);
+                    } else {
+<!-- ... existing code ... -->
+            const systemText = settings.thinkingMode
+                ? `${settings.systemPrompt}\n\nBELANGRIJK: Denk eerst stap-voor-stap na en schrijf je redenering volledig tussen <think> en </think> tags, gevolgd door je definitieve antwoord.`
+                : settings.systemPrompt;
+
+            const payload = {
+                contents,
+                systemInstruction: { parts: [{ text: systemText }] },
+                generationConfig: { temperature: Number(settings.temperature) }
+            };
+<!-- ... existing code ... -->
+        document.getElementById('exportMdBtn').onclick = () => {
+            const chat = getActiveChat();
+            if (!chat) return;
+            let md = `# ${chat.title}\n\n`;
+            chat.messages.forEach(m => {
+                md += `## ${m.role === 'user' ? 'Gebruiker' : 'Top AI Studio'}\n\n${m.text}\n\n---\n\n`;
+            });
+            downloadFile(`${chat.title.replace(/[^a-z0-9-_]/gi, '_')}.md`, md, 'text/markdown');
+        };
+
+        document.getElementById('exportTxtBtn').onclick = () => {
+            const chat = getActiveChat();
+            if (!chat) return;
+            let txt = `${chat.title}\n${'='.repeat(chat.title.length)}\n\n`;
+            chat.messages.forEach(m => {
+                txt += `[${m.role === 'user' ? 'Gebruiker' : 'Top AI Studio'}]\n${m.text}\n\n`;
+            });
+            downloadFile(`${chat.title.replace(/[^a-z0-9-_]/gi, '_')}.txt`, txt, 'text/plain');
+        };
+
+        document.getElementById('exportJsonBtn').onclick = () => {
+            const chat = getActiveChat();
+            if (!chat) return;
+            downloadFile(`${chat.title.replace(/[^a-z0-9-_]/gi, '_')}.json`, JSON.stringify(chat, null, 2), 'application/json');
+        };
+
+        document.getElementById('importJsonBtn').onclick = () => document.getElementById('importJsonInput').click();
+        document.getElementById('importJsonInput').onchange = (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const imported = JSON.parse(ev.target.result);
+                    if (!imported || !Array.isArray(imported.messages)) throw new Error('Ongeldig formaat');
+                    imported.id = 'chat_' + Date.now();
+                    imported.title = imported.title || file.name.replace(/\.json$/i, '');
+                    conversations.unshift(imported);
+                    activeChatId = imported.id;
+                    saveState();
+                    renderChatList();
+                    renderActiveChat();
+                    showToast('Gesprek geïmporteerd!');
+                } catch {
+                    showToast('Kon JSON-gesprek niet importeren.');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        };
+
+        // --- Event Listeners ---
+<!-- ... existing code ... -->
+        // Plak afbeeldingen direct vanuit klembord (Ctrl+V)
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData?.items;
+            if (!items) return;
+            const files = [];
+            for (const item of items) {
+                if (item.kind === 'file') {
+                    const f = item.getAsFile();
+                    if (f) files.push(f);
+                }
+            }
+            if (files.length > 0) {
+                handleFiles(files);
+                showToast(`${files.length} bestand(en) geplakt vanuit klembord!`);
+            }
+        });
+
+        // Thema buttons
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.onclick = () => {
+                applyTheme(btn.dataset.themeSet);
+                saveSettings();
+            };
+        });
+
+        // Denkmodus toggle
+        thinkingToggleBtn.onclick = () => {
+            settings.thinkingMode = !settings.thinkingMode;
+            updateThinkingButton();
+            saveSettings();
+            showToast(settings.thinkingMode ? 'Denkmodus ingeschakeld 🧠' : 'Denkmodus uitgeschakeld');
+        };
+
+        // Prompt-bibliotheek modal
+        document.getElementById('openPromptLibBtn').onclick = () => {
+            promptLibGrid.innerHTML = '';
+            PROMPT_TEMPLATES.forEach(t => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'text-left p-3.5 rounded-xl border border-zinc-700/70 bg-zinc-800/40 hover:border-indigo-500 hover:bg-indigo-600/10 transition';
+                card.innerHTML = `<div class="font-semibold text-sm mb-1">${t.icon} ${t.title}</div><div class="text-xs theme-muted">${t.desc}</div>`;
+                card.onclick = () => {
+                    userInput.value = t.text;
+                    userInput.dispatchEvent(new Event('input'));
+                    promptLibModal.classList.add('hidden');
+                    userInput.focus();
+                };
+                promptLibGrid.appendChild(card);
+            });
+            promptLibModal.classList.remove('hidden');
+        };
+        document.getElementById('closePromptLibBtn').onclick = () => promptLibModal.classList.add('hidden');
+
+        // Lightbox sluiten
+        document.getElementById('closeLightboxBtn').onclick = () => lightboxModal.classList.add('hidden');
+        lightboxModal.onclick = (e) => { if (e.target === lightboxModal) lightboxModal.classList.add('hidden'); };
+
+        // Spraak-naar-tekst (nl-NL)
+<!-- ... existing code ... -->
+        temperatureSlider.addEventListener('input', () => {
+            settings.temperature = Number(temperatureSlider.value);
+            temperatureValue.textContent = settings.temperature.toFixed(1);
+            saveSettings();
+        });
+        ttsRateSlider.addEventListener('input', () => {
+            settings.ttsRate = Number(ttsRateSlider.value);
+            ttsRateValue.textContent = settings.ttsRate.toFixed(1) + 'x';
+            saveSettings();
+        });
+
+        // Initialisatie
